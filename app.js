@@ -47,7 +47,7 @@ function home(){
   const balances=totals(hands)
   const last=hands.at(-1)
   const tiles=seats.map((seat,i)=>{
-    seat=t(seat,['對家','左方','右方','自己'][i])
+    seat=t(seat,['對家','上家','下家','自己'][i])
     const tag=i===3?'<small>'+t('SCOREKEEPER','計分員')+'</small>':''
     return active?btn('<b>'+nameOf(i)+'</b><strong class="'+(Math.abs(balances[i])>=1000?'huge':Math.abs(balances[i])>=100?'long':'')+'">'+fmt(balances[i])+'</strong>'+tag,'record('+i+')','tile'):
       '<label class="tile"><input aria-label="'+seat+'" maxlength="12" placeholder="'+seat+'" value="'+nameOf(i)+'" oninput="state.names['+i+']=this.value">'+tag+'</label>'
