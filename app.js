@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s)
 const seats=['Opposite','Left','Right','You']
 const key='mahjong-v1'
 let state={names:['','','',''],rules:preset,hands:[],active:false}
-let zh=false, redraw=home, warning=null
+let zh=true, redraw=home, warning=null
 function t(en,tc){return zh?tc:en}
 function handLabel(n){return t('Hand '+n,'第 '+n+' 局')}
 function fanLabel(n){return n+t(' fan',' 番')}
@@ -23,7 +23,7 @@ function switchLanguage(next){
 function storageError(){
   warning=['Saving unavailable. Keep this page open.','無法儲存，請保持此頁面開啟。']; updateLanguage()
 }
-try{zh=localStorage.getItem('mahjong-language')==='zh-Hant';state=JSON.parse(localStorage.getItem(key))||state}catch{storageError()}
+try{zh=localStorage.getItem('mahjong-language')!=='en';state=JSON.parse(localStorage.getItem(key))||state}catch{storageError()}
 function save(){
   try{localStorage.setItem(key,JSON.stringify(state))}catch{storageError()}
 }
@@ -37,7 +37,7 @@ function icon(path){
 }
 const gear=()=>'<button aria-label="'+t('Settings','設定')+'" onclick="settings()">'+icon('M10 2h4l.6 2.6 2 .9 2.5-1.3 2.1 3.4-2 2 .3 2.4 2.3 1.7-1.5 3.7-2.9-.5-1.7 1.6-.3 2.9-4 .6-1.2-2.6-2.1-.8-2.5 1.1-2.4-3.3 1.8-2.1-.3-2.4L2 10.6l1.3-4 2.9.2 2-1.6Z M15.6 12a3.6 3.6 0 1 0-7.2 0 3.6 3.6 0 1 0 7.2 0')+'</button>'
 function show(title,body,back='home()',right='<span style="width:44px"></span>'){
-  $('main').innerHTML='<article><i></i><i></i><i></i><i></i><div class="languages"><button lang=en aria-pressed="'+!zh+'" onclick="switchLanguage(false)">English</button><button lang=zh-Hant aria-pressed="'+zh+'" onclick="switchLanguage(true)">繁體中文</button></div><header>'+
+  $('main').innerHTML='<article><i></i><i></i><i></i><i></i><div class="languages"><button lang=zh-Hant aria-label="繁體中文" aria-pressed="'+zh+'" onclick="switchLanguage(true)">中</button><button lang=en aria-label="English" aria-pressed="'+!zh+'" onclick="switchLanguage(false)">Eng</button></div><header>'+
     (back?btn('<span aria-label="'+t('Back','返回')+'">‹</span>',back):'')+'<h1>'+title+'</h1>'+right+'</header>'+body+'</article>'
   scrollTo(0,0)
 }

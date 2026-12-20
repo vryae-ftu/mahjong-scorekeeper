@@ -87,7 +87,7 @@ nav svg{width:1.8em;height:1.8em}
 .primary{font-size:clamp(24px,6.7vw,33px)}
 @media(max-height:740px){article:has(nav) header{margin-bottom:0}}
 .languages{display:flex;align-self:center;background:#001e14bb;border:1px solid #cba660;border-radius:20px;margin:-1svh 0 -1.5svh;padding:2px}
-.languages button{min-height:30px;font:600 14px/1.1 system-ui,sans-serif;min-width:84px;border-radius:18px;padding:5px 10px}
+.languages button{min-height:30px;font:600 14px/1.1 system-ui,sans-serif;min-width:48px;border-radius:18px;padding:5px 10px}
 .languages [aria-pressed=true]{background:linear-gradient(#fff6de,#ead39f);color:#103b24}
 :lang(zh-Hant) body{line-height:1.25}
 html[lang=zh-Hant] .grid button{font-size:1em}

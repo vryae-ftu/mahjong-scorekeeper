@@ -22,18 +22,18 @@ function click(label){const el=[...d.querySelectorAll('button')].find(b=>b.textC
 function fits(){check(d.documentElement.scrollWidth<=win.innerWidth && d.documentElement.scrollHeight<=win.innerHeight+1)}
 if(!q('input')){
 check(q('strong').textContent==='+12')
-check(d.documentElement.lang==='zh-Hant');click('紀錄');check(d.body.innerText.includes('雞糊'));win.home();click('結束牌局');check(d.body.innerText.includes('結算'));win.settings();q('td input').value='16';click('English');check(q('td input').value==='16');win.home();click('History');check(d.body.innerText.includes('Self draw'));win.home()
+check(d.documentElement.lang==='zh-Hant');click('紀錄');check(d.body.innerText.includes('雞糊'));win.home();click('結束牌局');check(d.body.innerText.includes('結算'));win.settings();q('td input').value='16';click('Eng');check(q('td input').value==='16');win.home();click('History');check(d.body.innerText.includes('Self draw'));win.home()
 click('End game');check(d.body.innerText.includes('Settlement'));win.home()
 win.confirm=()=>true;win.undo();check(q('strong').textContent==='0')
 document.body.append('SUCCESS');return
 }
 fits()
 d.querySelectorAll('input').forEach((el,i)=>{el.value=['Sarah','David','James','Louise'][i];el.dispatchEvent(new Event('input'))})
-click('繁體中文');check(q('input').value==='Sarah');fits();click('開始牌局');fits();click('English');fits();click('Sarah');click('James');click('10');fits();click('繁體中文');fits();click('繼續');fits();click('English');fits();click('Confirm')
+check(d.documentElement.lang==='zh-Hant');check(q('.languages').textContent==='中Eng');click('Eng');click('中');check(q('input').value==='Sarah');fits();click('開始牌局');fits();click('Eng');fits();click('Sarah');click('James');click('10');fits();click('中');fits();click('繼續');fits();click('Eng');fits();click('Confirm')
 check(q('strong').textContent==='+96')
 win.confirm=()=>true;win.undo()
 click('Sarah');click('Self draw');check([...d.querySelectorAll('.grid:last-of-type button')].length===8);click('🐥');check(d.body.innerText.includes('4 each'));fits();click('Proceed');click('Confirm')
-click('繁體中文');frame.src='/index.html'
+click('中');frame.src='/index.html'
 }catch(e){document.body.append('FAIL '+e.stack+' '+e.message)}
 }
 </script>`
